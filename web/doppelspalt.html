@@ -4503,6 +4503,7 @@ function theoAktualisieren(S) {
   offTheo.version = tb.version; offTheo.skal = S;
 }
 
+let S3D = null;                 // 3D-Ansicht (nur im Testbuild vorhanden)
 /* ---------- Displayliste zeichnen ---------- */
 function zeichneListe(liste, S) {
   for (const c of liste) {
@@ -4557,10 +4558,13 @@ function render() {
       if (labor.perspektive < 1 && blende.t_gesamt > b.tiefe) { lampe.zeichnung(); blende.zeichnung(); quelle.zeichnung(); quelle.anschalten(basisListe); }
     }
   }
-  ctx.setTransform(1, 0, 0, 1, 0, 0);
-  ctx.setTransform(S, 0, 0, S, 0.5 * S, 0.5 * S);
-  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
-  zeichneListe(G.liste, S);
+  if (S3D && S3D.aktiv) S3D.zeichne(blitze);       // 2D-Liste bleibt als Klickfläche bestehen, gezeichnet wird in 3D
+  else {
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.setTransform(S, 0, 0, S, 0.5 * S, 0.5 * S);
+    ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+    zeichneListe(G.liste, S);
+  }
   if (blitze.length) renderNoetig = true;     // Blitz nur einen Frame lang zeigen
 }
 
@@ -4573,6 +4577,7 @@ function groesse() {
   cv.style.width = cw + 'px'; cv.style.height = ch + 'px';
   cv.style.left = Math.floor((bw - cw) / 2) + 'px'; cv.style.top = Math.floor((bh - ch) / 2) + 'px';
   cv.width = Math.round(cw * dpr); cv.height = Math.round(ch * dpr);
+  if (S3D) S3D.groesse(Math.floor((bw - cw) / 2), Math.floor((bh - ch) / 2), skal, bw, bh, dpr);
   renderNoetig = true;
 }
 new ResizeObserver(groesse).observe($('canvasWrap'));

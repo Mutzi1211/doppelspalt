@@ -16,6 +16,10 @@ Kostenlos nutzbar für Unterricht, Studium und privat. Der Quelltext ist einsehb
 
 Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppelspalt.html` lässt sich herunterladen und offline öffnen.
 
+## Testseite: 3D-Ansicht
+
+Unter **https://mutzi1211.github.io/doppelspalt/test/** läuft eine Versuchsfassung, die das Labor als 3D-Szene zeigt (helles und dunkles Labor, umschaltbar auf die einfache Ansicht). Physik, Lehrgang und Bedienung sind dieselben wie auf der Hauptseite; nur die Darstellung ist anders. Die Testseite kann sich jederzeit ändern.
+
 ## Windows-Version
 
 Das ursprüngliche Windows-Programm (Version 4.0, eine einzelne `.exe`) gibt es hier zum Herunterladen:
@@ -31,6 +35,7 @@ Die `.exe` ist dieselbe Datei, die auch [milq.info](https://www.milq.info/materi
 | `web/src/` | Quellen des Ports: `kern.js` (Physik und Logik), `lehrgang.js`, `assi.js`, `stand.js`, `template.html` (Oberfläche) |
 | `web/img/`, `web/wav/` | Bilder und Töne, aus dem Original übernommen |
 | `web/doppelspalt.html` | fertig gebaute Seite |
+| `web/src/szene3d.js`, `web/src/vendor/` | 3D-Ansicht der Testseite und der dafür gebündelte Auszug aus three.js |
 | `web/src/sprachen/` | Sprachdateien des Originals (Kodierung cp1252), aus ihnen liest der Build die Texte |
 
 ## Bauen und Testen
@@ -71,6 +76,8 @@ Browser-Fassung (2026): gebaut von Lukas Muthsam mit KI-Unterstützung, veröffe
 Der Delphi-Quelltext des Originalprogramms von 1999 ist hier nicht veröffentlicht. Der Autor gibt ihn nur auf Anfrage weiter.
 
 Anfragen, auch nach dem Original-Quelltext, bitte als [Issue](https://github.com/Mutzi1211/doppelspalt/issues) stellen.
+
+Die Testseite enthält einen Auszug aus [three.js](https://threejs.org) (MIT-Lizenz, © three.js authors). Für diesen Teil gilt dessen Lizenz.
 
 ## Besucherzählung
 

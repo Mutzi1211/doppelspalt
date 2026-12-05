@@ -17,6 +17,15 @@ for marke,n in (('/*__KERN__*/','kern.js'),('/*__LEHRGANG__*/','lehrgang.js'),('
 for marke,obj in (('/*__WAV__*/{}',wav),('/*__IMG__*/{}',img),('/*__RC__*/{}',rc)):
     assert marke in t; t=t.replace(marke,json.dumps(obj,ensure_ascii=False))
 assert '<title>Doppelspaltversuch</title>' in t and 'alert(' not in t and 'confirm(' not in t and 'window.open' not in t
+# Testseite mit 3D-Ansicht: gleiche Vorlage plus three.js-Auszug (vendor/) und szene3d.js
+V3,S3='<!--__VENDOR3D__-->\n','/*__SZENE3D__*/\n'
+assert t.count(V3)==1 and t.count(S3)==1
+vendor=open(os.path.join(B,'vendor','three-bundle.js'),encoding='utf-8').read()
+assert '</script' not in vendor
+t3=t.replace(V3,'<script>\n'+vendor+'\n</script>\n').replace(S3,open(os.path.join(B,'szene3d.js'),encoding='utf-8').read())
+t3=t3.replace('<title>Doppelspaltversuch</title>','<title>Doppelspaltversuch</title>\n<meta name="robots" content="noindex">')
+open(os.path.join(B,'..','doppelspalt-3d.html'),'w',encoding='utf-8').write(t3)
+t=t.replace(V3,'').replace(S3,'')
 open(os.path.join(B,'..','doppelspalt.html'),'w',encoding='utf-8').write(t)
 # Artefakt-Variante: ohne <!DOCTYPE>/<html>/<head>/<body> (das Gerüst setzt die Plattform)
 a=re.sub(r'<!DOCTYPE html>\s*<html[^>]*>\s*<head>\s*<meta charset="utf-8">\s*<meta name="viewport"[^>]*>\s*','',t).replace('</head>\n<body>\n','').replace('</body>\n</html>','')
