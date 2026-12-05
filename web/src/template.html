@@ -85,7 +85,7 @@
   #kopf .gesicht { position: absolute; left: 3px; top: 12px; width: 89px; height: 65px; border: 2px solid #000; border-radius: 50%; background: #ffff00; }
   #kopf.lime .gesicht { background: #00ff00; }
   #kopf .auge { position: absolute; top: 4px; width: 25px; height: 17px; border: 1px solid #000; border-radius: 50%; background: #fff; }
-  #kopf .pupille { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: #000; }
+  #kopf .pupille { position: absolute; left: 8px; top: 4px; width: 9px; height: 9px; border-radius: 50%; background: #000; }
   #kopf img { position: absolute; left: 20px; top: 38px; width: 54px; height: 30px; image-rendering: pixelated; }
   #kopf.wackeln { animation: wackeln .3s; }
   @keyframes wackeln { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
@@ -605,7 +605,7 @@ function sprechTakt() {
   }
 }
 let mundPhase = 0;
-function mundSetzen(n) { const m = $('mund'); const s = bild('mund' + n); if (m.getAttribute('src') !== s) m.src = s; }
+function mundSetzen(n) { const m = $('mund'); const s = bild('mund' + n); if (m.getAttribute('src') !== s) m.src = s; m.dataset.n = n; }
 function mundTakt() { mundPhase = (mundPhase + 1) % 12; mundSetzen([1, 2, 3, 4, 4, 3, 2, 1, 2, 3, 2, 1][mundPhase]); }
 function panelZeigen(p) {
   $('assi').hidden = !p.sichtbar;
