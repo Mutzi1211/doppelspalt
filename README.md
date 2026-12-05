@@ -1,0 +1,67 @@
+# Der quantenmechanische Doppelspaltversuch
+
+Browser-Fassung des Simulationsprogramms „Der quantenmechanische Doppelspaltversuch“ von Klaus Muthsam. Das Original entstand 1999 als Zulassungsarbeit am Lehrstuhl für Didaktik der Physik der LMU München und lief unter Windows 95/NT (Delphi).
+
+**Im Browser starten: https://mutzi1211.github.io/doppelspalt/**
+
+Kostenlos nutzbar für Unterricht, Studium und privat. Der Quelltext ist einsehbar, aber nicht frei verwendbar: siehe [Lizenz und Nutzung](#lizenz-und-nutzung).
+
+## Was das Programm kann
+
+- Labor: Quelle, Blende mit Doppelspalt, Schirm und Lampe frei einstellbar; Treffer bauen das Interferenzbild Teilchen für Teilchen auf
+- Lehrgang mit dem Assistenten „Quantus“ (nur Deutsch)
+- Hilfe, Feineinstellungen, Fotos des Schirmbilds, Speichern des Stands im Browser
+- Oberfläche auf Deutsch, Englisch und Schwedisch (Texte aus den Sprachdateien des Originals)
+- Schalter „Physik: Original 1999 / korrigiert“
+
+Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppelspalt.html` lässt sich herunterladen und offline öffnen.
+
+## Aufbau
+
+| Pfad | Inhalt |
+| --- | --- |
+| `web/src/` | Quellen des Ports: `kern.js` (Physik und Logik), `lehrgang.js`, `assi.js`, `stand.js`, `template.html` (Oberfläche) |
+| `web/img/`, `web/wav/` | Bilder und Töne, aus dem Original übernommen |
+| `web/doppelspalt.html` | fertig gebaute Seite |
+| `web/src/sprachen/` | Sprachdateien des Originals (Kodierung cp1252), aus ihnen liest der Build die Texte |
+
+## Bauen und Testen
+
+Benötigt Python 3 und Node.js, sonst nichts.
+
+```sh
+python3 web/src/build.py      # erzeugt web/doppelspalt.html
+node web/src/test.js
+node web/src/test2.js
+node web/src/test_lehrgang.js # braucht den Delphi-Quelltext, läuft daher nur lokal
+```
+
+Der Delphi-Quelltext des Originals ist nicht Teil dieses Repositorys.
+
+Bei jedem Push auf `main` baut GitHub Actions die Seite, lässt die ersten beiden Tests laufen und veröffentlicht sie über GitHub Pages.
+
+## Bekannte Lücken
+
+- Die türkische Fassung des Originals fehlt, weil ihre Sprachdatei eine eigene Schriftkodierung voraussetzt.
+- Touch-Bedienung, Safari und die Tonausgabe sind noch nicht gründlich geprüft.
+
+## Lizenz und Nutzung
+
+© 1999 Klaus Muthsam (Programm, Texte, Bilder, Töne, Lehrgang).
+
+Browser-Fassung (2026): gebaut von Lukas Muthsam mit KI-Unterstützung, veröffentlicht mit Zustimmung des Autors.
+
+**Alle Rechte vorbehalten. Das ist keine Open-Source-Lizenz.** Der genaue Wortlaut steht in [LICENSE](LICENSE).
+
+| Erlaubt, ohne nachzufragen | Nur nach Rücksprache mit dem Autor |
+| --- | --- |
+| Im Unterricht, im Studium und privat kostenlos benutzen | Quelltext oder Teile davon weiterverwenden |
+| Auf die Seite verlinken, sie im Unterricht vorführen | Veränderte Fassungen weitergeben oder veröffentlichen |
+| Die unveränderte `doppelspalt.html` kostenlos weitergeben | Texte, Bilder oder Töne anderswo verwenden |
+| | Jede kommerzielle Nutzung |
+
+Anfragen bitte als [Issue](https://github.com/Mutzi1211/doppelspalt/issues) stellen.
+
+## Besucherzählung
+
+Die veröffentlichte Seite kann Aufrufe über [GoatCounter](https://www.goatcounter.com) zählen: ohne Cookies, ohne gespeicherte IP-Adressen. Die Zählung ist nur aktiv, wenn in `web/src/template.html` ein `GOATCOUNTER_CODE` eingetragen ist, und nur auf der GitHub-Pages-Adresse, nicht in der heruntergeladenen Datei.

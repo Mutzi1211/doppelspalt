@@ -1,0 +1,6 @@
+.DS_Store
+web/src/skript*.js
+web/artifact.html
+# Delphi-Original bleibt lokal
+quelltext/
+Doppelspalt_quelltext.zip
