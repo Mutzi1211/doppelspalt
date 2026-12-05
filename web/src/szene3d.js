@@ -21,12 +21,13 @@ S3D = (function () {
     #canvasWrap.s3d #labor { opacity: 0; }
     .s3dLeiste { position: absolute; right: 8px; top: 8px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; z-index: 2; }
     .s3dLeiste button { min-height: 36px; padding: 6px 12px; font-size: 13px; }
-    #kopf { filter: drop-shadow(0 3px 3px rgba(0,0,0,.28)); }
-    #kopf .gesicht { border: 1.5px solid #5a4500; background: radial-gradient(ellipse 70% 62% at 38% 28%, #fff9a8 0%, #ffe21f 46%, #f2b705 82%, #d99a00 100%); box-shadow: inset 0 -5px 8px rgba(150,95,0,.35); }
-    #kopf.lime .gesicht { border-color: #17580f; background: radial-gradient(ellipse 70% 62% at 38% 28%, #d9ffb0 0%, #5fe62a 46%, #2fbf1a 82%, #1f9a12 100%); box-shadow: inset 0 -5px 8px rgba(10,80,0,.35); }
-    #kopf .auge { top: 2px; width: 27px; height: 21px; border: 1.5px solid #3a2f10; background: radial-gradient(circle at 40% 30%, #fff 55%, #d9dde2 100%); overflow: hidden; }
-    #kopf .auge + .auge { margin-left: -1px; }
-    #kopf .pupille { width: 10px; height: 10px; margin: 1px 0 0 0; background: radial-gradient(circle at 34% 30%, #fff 0 15%, #111 22%); }
+    #kopf .gesicht { border: 2.5px solid #2b2118; background: #ffd21f; }
+    #kopf.lime .gesicht { background: #7ed957; }
+    #kopf .auge { top: -1px; width: 32px; height: 26px; margin-left: -9px; border: 2.5px solid #2b2118; background: #fff; overflow: hidden; animation: s3dBlinzeln 6s infinite; }
+    #kopf .auge + .auge { animation-delay: .04s; }
+    #kopf .pupille { margin: 2px 0 0 1px; background: #2b2118; }
+    @keyframes s3dBlinzeln { 0%, 96%, 100% { transform: scaleY(1); } 98% { transform: scaleY(.1); } }
+    @media (prefers-reduced-motion: reduce) { #kopf .auge { animation: none; } }
     #kopf #mund { display: none; }
     #kopf .mund3d { position: absolute; left: 20px; top: 38px; width: 54px; height: 30px; overflow: visible; }
     #kopf .mund3d g { display: none; }
@@ -337,10 +338,10 @@ S3D = (function () {
   const bThema = document.createElement('button'), bAnsicht = document.createElement('button'); bThema.type = bAnsicht.type = 'button';
   leiste.append(bThema, bAnsicht); wrap.appendChild(leiste);
   document.getElementById('mund').insertAdjacentHTML('afterend', '<svg class="mund3d" viewBox="0 0 64 38" aria-hidden="true">'
-    + '<g class="m1"><path d="M11 18Q32 28 53 18" fill="none" stroke="#2a1c08" stroke-width="3" stroke-linecap="round"/></g>'
-    + '<g class="m2"><path d="M10 15Q32 20 54 15Q32 34 10 15Z" fill="#2a1208" stroke="#2a1208" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="21.5" rx="11" ry="2.2" fill="#e8281c"/></g>'
-    + '<g class="m3"><path d="M9 15Q32 9 55 15Q32 38 9 15Z" fill="#2a1208" stroke="#2a1208" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="20" rx="13" ry="4" fill="#e8281c"/></g>'
-    + '<g class="m4"><path d="M8 14Q32 4 56 14Q32 44 8 14Z" fill="#2a1208" stroke="#2a1208" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="19" rx="15" ry="6.5" fill="#e8281c"/></g></svg>');
+    + '<g class="m1"><path d="M11 18Q32 28 53 18" fill="none" stroke="#2b2118" stroke-width="3.5" stroke-linecap="round"/></g>'
+    + '<g class="m2"><path d="M10 15Q32 20 54 15Q32 34 10 15Z" fill="#2b2118" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="21.5" rx="11" ry="2.2" fill="#e5484d"/></g>'
+    + '<g class="m3"><path d="M9 15Q32 9 55 15Q32 38 9 15Z" fill="#2b2118" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="20" rx="13" ry="4" fill="#e5484d"/></g>'
+    + '<g class="m4"><path d="M8 14Q32 4 56 14Q32 44 8 14Z" fill="#2b2118" stroke="#2b2118" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="19" rx="15" ry="6.5" fill="#e5484d"/></g></svg>');
   const marke = document.createElement('span'); marke.className = 'testmarke'; document.querySelector('header').appendChild(marke);
   let knopfSig = '';
   function knoepfe() {
