@@ -33,7 +33,11 @@ Das entspricht der Bedingung des Originals von 1999: "Die Verwendung von
 Quelltextteilen ist ausschließlich nach Rücksprache mit dem Autor
 (Klaus Muthsam) zulässig."
 
-Anfragen bitte als Issue im Repository stellen:
+Der Delphi-Quelltext des Originalprogramms ist in diesem Repository nicht
+enthalten. Der Autor gibt ihn nur auf Anfrage weiter.
+
+Anfragen, auch nach dem Original-Quelltext, bitte als Issue im Repository
+stellen:
 https://github.com/Mutzi1211/doppelspalt/issues
 
 
@@ -52,5 +56,6 @@ All rights reserved; this is not an open-source licence. You may use the
 program free of charge for teaching, study and private purposes, link to it,
 and pass on the unmodified file "doppelspalt.html". Reusing the source code,
 texts, images or sounds, distributing modified versions, and any commercial
-use require the author's permission. Ask by opening an issue in the
-repository. The German text above is authoritative.
+use require the author's permission. The original Delphi source code is not
+published here and is available from the author on request only. Ask by
+opening an issue in the repository. The German text above is authoritative.

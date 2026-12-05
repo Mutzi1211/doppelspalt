@@ -20,7 +20,7 @@ Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppels
 
 Das ursprüngliche Windows-Programm (Version 4.0, eine einzelne `.exe`) gibt es hier zum Herunterladen:
 
-**[Doppelspaltversuch-Windows-4.0.zip](https://github.com/Mutzi1211/doppelspalt/releases/download/windows-v4.0/Doppelspaltversuch-Windows-4.0.zip)** (1,9 MB, enthält die `.exe` und eine Liesmich-Datei)
+**[Doppelspaltversuch-Windows-4.0.zip](https://github.com/Mutzi1211/doppelspalt/releases/download/windows-v4.0/Doppelspaltversuch-Windows-4.0.zip)** (0,8 MB, enthält die `.exe` und eine Liesmich-Datei)
 
 Die `.exe` ist dieselbe Datei, die auch [milq.info](https://www.milq.info/materialien/simulationsprogramme/) anbietet.
 
@@ -44,7 +44,7 @@ node web/src/test2.js
 node web/src/test_lehrgang.js # braucht den Delphi-Quelltext, läuft daher nur lokal
 ```
 
-Der Delphi-Quelltext des Originals ist nicht Teil dieses Repositorys.
+Der Delphi-Quelltext des Originals ist nicht Teil dieses Repositorys. Es gibt ihn nur auf Anfrage beim Autor; bitte dazu ein [Issue](https://github.com/Mutzi1211/doppelspalt/issues) anlegen.
 
 Bei jedem Push auf `main` baut GitHub Actions die Seite, lässt die ersten beiden Tests laufen und veröffentlicht sie über GitHub Pages.
 
@@ -68,7 +68,9 @@ Browser-Fassung (2026): gebaut von Lukas Muthsam mit KI-Unterstützung, veröffe
 | Die unveränderte `doppelspalt.html` kostenlos weitergeben | Texte, Bilder oder Töne anderswo verwenden |
 | | Jede kommerzielle Nutzung |
 
-Anfragen bitte als [Issue](https://github.com/Mutzi1211/doppelspalt/issues) stellen.
+Der Delphi-Quelltext des Originalprogramms von 1999 ist hier nicht veröffentlicht. Der Autor gibt ihn nur auf Anfrage weiter.
+
+Anfragen, auch nach dem Original-Quelltext, bitte als [Issue](https://github.com/Mutzi1211/doppelspalt/issues) stellen.
 
 ## Besucherzählung
 
