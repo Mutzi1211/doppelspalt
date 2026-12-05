@@ -18,7 +18,11 @@ Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppels
 
 ## Windows-Version
 
-Das ursprüngliche Windows-Programm (Version 4.0, eine einzelne `.exe`) gibt es unter [Releases](https://github.com/Mutzi1211/doppelspalt/releases/tag/windows-v4.0) zum Herunterladen. Es ist dieselbe Datei, die auch [milq.info](https://www.milq.info/materialien/simulationsprogramme/) anbietet.
+Das ursprüngliche Windows-Programm (Version 4.0, eine einzelne `.exe`) gibt es hier zum Herunterladen:
+
+**[Doppelspaltversuch-Windows-4.0.zip](https://github.com/Mutzi1211/doppelspalt/releases/download/windows-v4.0/Doppelspaltversuch-Windows-4.0.zip)** (1,9 MB, enthält die `.exe` und eine Liesmich-Datei)
+
+Die `.exe` ist dieselbe Datei, die auch [milq.info](https://www.milq.info/materialien/simulationsprogramme/) anbietet.
 
 ## Aufbau
 

@@ -917,6 +917,13 @@ function infoZeigen() {
   if (sprache === 'Deutsch') p('Das vorliegende Programm entstand im Rahmen meiner Zulassungsarbeit am Lehrstuhl für Didaktik der Physik an der Ludwig-Maximilians-Universität München. Ursprünglich konzipiert wurde die Simulation als Teil der multimedialen Ergänzungen des von Dr. R. Müller entwickelten Lehrkonzeptes zur Quantenmechanik an der gymnasialen Oberstufe. Durch die Integration eines, dem oben erwähnten Lehrkonzept nachempfundenen Lehrgangs kann das Programm in seiner jetzigen Form auch isoliert, als zum Selbststudium geeignete Einführung in die Quantenmechanik verwendet werden.');
   else { p(STR.s_entwickler); p(STR.s_uebersetzer); }
   p([STR.s_dank1, STR.s_dank2, STR.s_dank3, STR.s_dank4].join('').replace(/\s+/g, ' ').trim());
+  {                                               // nicht im Original: Verweis auf das Windows-Programm
+    const e = document.createElement('p'), a = document.createElement('a');
+    a.href = 'https://github.com/Mutzi1211/doppelspalt/releases/tag/windows-v4.0'; a.target = '_blank'; a.rel = 'noopener';
+    a.style.color = 'inherit';
+    a.textContent = { Deutsch: 'Windows-Programm (Version 4.0) herunterladen', Svenska: 'Ladda ner Windows-programmet (version 4.0)' }[sprache] || 'Download the Windows program (version 4.0)';
+    e.appendChild(a); d.appendChild(e);
+  }
   dialog(STR.m_info.replace(/\s*\.\.\.\s*$/, ''), d, [{ t: STR.s_ok, an: true, abbruch: true }]);
 }
 
