@@ -16,6 +16,10 @@ Kostenlos nutzbar für Unterricht, Studium und privat. Der Quelltext ist einsehb
 
 Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppelspalt.html` lässt sich herunterladen und offline öffnen.
 
+## Windows-Version
+
+Das ursprüngliche Windows-Programm (Version 4.0, eine einzelne `.exe`) gibt es unter [Releases](https://github.com/Mutzi1211/doppelspalt/releases/tag/windows-v4.0) zum Herunterladen. Es ist dieselbe Datei, die auch [milq.info](https://www.milq.info/materialien/simulationsprogramme/) anbietet.
+
 ## Aufbau
 
 | Pfad | Inhalt |
