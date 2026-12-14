@@ -4604,11 +4604,13 @@ const NEU = {
     n_sprache: 'Sprache', n_name: 'Name', n_fein: 'Feineinstellungen (d3_nach_d2)', n_tiefe: 'd0 (Tiefe)', n_abst: 'd (Zoom)',
     n_ueberspringen: 'Überspringen', n_abbrechen: 'Abbrechen', n_slot: 'Speicherplatz', n_leer: '(leer)', n_laden: 'Laden', n_speichernHier: 'Hier speichern',
     n_keinSpeicher: 'Der Browser erlaubt hier keinen Speicher – Speichern und Laden sind nicht möglich.', n_gespeichert: 'gespeichert',
+    n_herunterladen: 'Als Datei herunterladen', n_dateiOeffnen: 'Datei öffnen …', n_dateiFehler: 'Diese Datei enthält keinen gespeicherten Doppelspalt-Stand.',
     n_lehrgangNurDe: 'Den Lehrgang mit Quantus gibt es nur auf Deutsch.' },
   English: { n_lehrgang: 'Course', n_frei: 'Free experimenting', n_steuerung: 'Controls', n_einstellungen: 'Settings',
     n_sprache: 'Language', n_name: 'Name', n_fein: 'Fine settings (d3_nach_d2)', n_tiefe: 'd0 (depth)', n_abst: 'd (zoom)',
     n_ueberspringen: 'Skip', n_abbrechen: 'Cancel', n_slot: 'Slot', n_leer: '(empty)', n_laden: 'Load', n_speichernHier: 'Save here',
     n_keinSpeicher: 'This browser does not allow storage here – saving and loading are not possible.', n_gespeichert: 'saved',
+    n_herunterladen: 'Download as file', n_dateiOeffnen: 'Open file …', n_dateiFehler: 'This file does not contain a saved double-slit state.',
     n_lehrgangNurDe: 'The guided course with Quantus is only available in German.',
     n_untertitel: 'after the original by Klaus Muthsam, 1999', n_autoloeschen: 'Automatic delete', n_foto: 'Photo', n_aufnehmen: 'take',
     n_loeschen: 'delete', n_toene: 'Sounds', n_broglie: 'de Broglie wavelength', n_physik: 'Physics', n_original: 'Original 1999',
@@ -4618,6 +4620,7 @@ const NEU = {
     n_sprache: 'Språk', n_name: 'Namn', n_fein: 'Fininställningar (d3_nach_d2)', n_tiefe: 'd0 (djup)', n_abst: 'd (zoom)',
     n_ueberspringen: 'Hoppa över', n_abbrechen: 'Avbryt', n_slot: 'Plats', n_leer: '(tom)', n_laden: 'Ladda', n_speichernHier: 'Spara här',
     n_keinSpeicher: 'Webbläsaren tillåter ingen lagring här – det går inte att spara eller ladda.', n_gespeichert: 'sparat',
+    n_herunterladen: 'Ladda ner som fil', n_dateiOeffnen: 'Öppna fil …', n_dateiFehler: 'Filen innehåller inget sparat dubbelspaltläge.',
     n_lehrgangNurDe: 'Kursen med Quantus finns bara på tyska.',
     n_untertitel: 'efter originalet av Klaus Muthsam, 1999', n_autoloeschen: 'Automatisk radering', n_foto: 'Foto', n_aufnehmen: 'ta',
     n_loeschen: 'radera', n_toene: 'Ljud', n_broglie: 'de Broglie-våglängd', n_physik: 'Fysik', n_original: 'Original 1999',
@@ -5065,7 +5068,35 @@ function dateiDialog(art) {
     r.append(t, b, k); d.appendChild(r);
   }
   try { window.localStorage.getItem('x'); } catch (e) { const w = document.createElement('p'); w.textContent = STR.n_keinSpeicher; d.appendChild(w); }
+  // nicht im Original: Stand als Datei herunterladen bzw. aus einer Datei laden (geht auch ohne Browserspeicher)
+  const f = document.createElement('div'); f.className = 'slot';
+  const fb = document.createElement('button');
+  if (art === 'laden') { fb.textContent = STR.n_dateiOeffnen; fb.onclick = () => { zu(); dateiEinlesen(); }; }
+  else { fb.textContent = STR.n_herunterladen; fb.onclick = () => { zu(); dateiHerunterladen(); }; }
+  f.append(document.createElement('span'), fb); d.appendChild(f);
   zu = dialog(art === 'laden' ? STR.m_oeffnen : STR.m_speichernUnter, d, [{ t: STR.n_abbrechen, abbruch: true }]);
+}
+function dateiHerunterladen() {
+  const name = A.anwender || 'Doppelspalt';
+  const inhalt = JSON.stringify({ format: 'doppelspalt-web', name, zeit: Date.now(), st: standSpeichern(Doppelspalt, A) });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([inhalt], { type: 'application/json' }));
+  const t = new Date(), z = (n) => String(n).padStart(2, '0');
+  a.download = (name + ' ' + t.getFullYear() + '-' + z(t.getMonth() + 1) + '-' + z(t.getDate()) + ' ' + z(t.getHours()) + z(t.getMinutes())).replace(/[\\/:*?"<>|]/g, '_') + '.doppelspalt.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+function dateiEinlesen() {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.accept = '.json,application/json';
+  inp.onchange = () => {
+    const fl = inp.files && inp.files[0]; if (!fl) return;
+    fl.text().then((txt) => {
+      const j = JSON.parse(txt);
+      if (!j || j.format !== 'doppelspalt-web' || !j.st || j.st.version !== 1 || !j.st.quelle || !j.st.blende || !j.st.lampe || !j.st.schirm) throw new Error('Format');
+      standLaden(Doppelspalt, A, j.st); datei.slot = null; datei.name = fl.name; nachLaden();
+    }).catch(() => dialog(STR.m_oeffnen, STR.n_dateiFehler, [{ t: STR.s_ok, an: true, abbruch: true }]));
+  };
+  inp.click();
 }
 function nachLaden() { lektionenMerken(); statusAlt = ''; texteSetzen(); sync(); renderNoetig = true; }
 
