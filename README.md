@@ -9,10 +9,10 @@ Kostenlos nutzbar für Unterricht, Studium und privat. Der Quelltext ist einsehb
 ## Was das Programm kann
 
 - Labor: Quelle, Blende mit Doppelspalt, Schirm und Lampe frei einstellbar; Treffer bauen das Interferenzbild Teilchen für Teilchen auf
-- Lehrgang mit dem Assistenten „Quantus“ (nur Deutsch)
-- Hilfe, Feineinstellungen, Fotos des Schirmbilds, Speichern des Stands im Browser
+- Lehrgang mit dem Assistenten „Quantus“ (nur Deutsch), über das Menü Lehrgang aktivieren und pausieren
+- Hilfe, Feineinstellungen, Fotos des Schirmbilds, Speichern des Stands im Browser oder als Datei
 - Oberfläche auf Deutsch, Englisch und Schwedisch (Texte aus den Sprachdateien des Originals)
-- Schalter „Physik: Original 1999 / korrigiert“
+- Physik mit den Korrekturen gegenüber dem Original von 1999
 
 Die Seite ist eine einzige HTML-Datei ohne externe Abhängigkeiten. `web/doppelspalt.html` lässt sich herunterladen und offline öffnen.
 

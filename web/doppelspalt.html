@@ -286,8 +286,6 @@
       <legend><button class="aufzu" id="lgEinst" aria-controls="inEinst" aria-expanded="false"></button></legend>
       <div class="inhalt" id="inEinst" hidden>
         <label class="opt"><input type="checkbox" id="cbTon"><span id="lbTon"></span></label>
-        <div class="reihe"><span id="lbPhysik"></span>
-          <button id="btOrig"></button><button id="btKorr"></button></div>
         <div class="reihe"><label for="slSprache" id="lbSprache"></label><select id="slSprache"></select></div>
         <div class="reihe"><label for="einstName" id="lbName"></label><input id="einstName" maxlength="40" autocomplete="given-name"></div>
         <div class="unter" id="lbFein"></div>
@@ -4390,7 +4388,7 @@ function standLaden(D, A, st) {
   if (lampe.moeglich !== st.lampe.moeglich) A.lampe_unterdruecken_click();
   aktionen.setLampeAktiv(st.lampe.aktiv);
   // Schirm
-  if (typeof st.korrigiert === 'boolean' && st.korrigiert !== labor.korrigiert) aktionen.setKorrigiert(st.korrigiert);
+  if (!labor.korrigiert) aktionen.setKorrigiert(true);   // immer die korrigierte Physik, auch bei alten Ständen mit Original-Physik
   aktionen.setAnzeigeTheo(st.schirm.theo); aktionen.setAuswertung(st.schirm.auswert);
   aktionen.setZoom(STAND_ZOOM.includes(st.schirm.zoom) ? st.schirm.zoom : 10000);
   aktionen.setAutoLoeschen(st.schirm.autoloeschen);
@@ -4802,8 +4800,6 @@ function initUI() {
   $('cbFotos').onchange = (e) => { aktionen.setFotosAnzeigen(e.target.checked); sync(); };
   $('cbLeg').onchange = (e) => { aktionen.setLegende(e.target.checked); sync(); };
   $('cbTon').onchange = (e) => { aktionen.setTon(e.target.checked); optionenMerken(); sync(); };
-  $('btOrig').onclick = () => { aktionen.setKorrigiert(false); sync(); };
-  $('btKorr').onclick = () => { aktionen.setKorrigiert(true); sync(); };
   // Einstellbereiche auf/zu (Ersatz für die Fenster FormQuelle/-Blende/-Lampe/-Schirm)
   for (const [X, id] of [['Q', 'lgQuelle'], ['B', 'lgBlende'], ['L', 'lgLampe'], ['S', 'lgSchirm']]) $(id).onclick = () => { A.Form[X].klick(); sync(); };
   $('lgEinst').onclick = () => { const z = !$('inEinst').hidden; $('inEinst').hidden = z; $('lgEinst').setAttribute('aria-expanded', String(!z)); };
@@ -4851,7 +4847,7 @@ function texteSetzen() {
   T('lgSchirm', STR.s_Schirm); T('lbAkt', STR.s_aktuellerVersuch); T('lbTheo', STR.s_theoVerlauf); T('lbAusw', STR.s_Auswertung);
   T('lbZoom', STR.s_Zoom + ':'); T('lbAuto', STR.n_autoloeschen); T('lbReset', STR.s_reset); T('lbArchiv', STR.s_Archiv);
   T('lbFotos', STR.s_Fotostreifen); T('lbLeg', STR.s_Legende); T('legTitel', STR.s_Legendentitel);
-  T('lgEinst', STR.n_einstellungen); T('lbTon', STR.n_toene); T('lbPhysik', STR.n_physik + ':'); T('btOrig', STR.n_original); T('btKorr', STR.n_korrigiert);
+  T('lgEinst', STR.n_einstellungen); T('lbTon', STR.n_toene);
   T('lbSprache', STR.n_sprache + ':'); T('lbName', STR.n_name + ':'); T('lbFein', STR.n_fein); T('lbTiefe', STR.n_tiefe + ':'); T('lbAbst', STR.n_abst + ':'); T('btFeinOk', STR.s_ok);
   T('lbSicht', STR.s_sicht + ':'); T('btJa', STR.s_ja.replace(/^./, c => c.toUpperCase())); T('btNein', STR.s_nein.replace(/^./, c => c.toUpperCase()));
   $('btWeiter').setAttribute('aria-label', STR.s_weiter); $('btBack').setAttribute('aria-label', STR.s_back);
@@ -4902,7 +4898,6 @@ function sync() {
   $('cbFotos').checked = schirm.anzeige_fotos; $('cbLeg').checked = schirm.anzeige_legende; $('cbLeg').disabled = !schirm.anzeige_fotos;
   for (let n = 1; n <= 3; n++) $('fl' + n).disabled = !schirm.foto_vorhanden[n];
   $('cbTon').checked = labor.sound_an;
-  $('btOrig').classList.toggle('an', !labor.korrigiert); $('btKorr').classList.toggle('an', labor.korrigiert);
   $('rgTiefe').value = sicht.AugeLeinwand; $('wTiefe').textContent = sicht.AugeLeinwand;
   $('rgAbst').value = sicht.LeinwandUrsprung; $('wAbst').textContent = sicht.LeinwandUrsprung;
   // Einstellbereiche (sichtbar = aufgeklappt)

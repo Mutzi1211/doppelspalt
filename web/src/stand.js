@@ -48,7 +48,7 @@ function standLaden(D, A, st) {
   if (lampe.moeglich !== st.lampe.moeglich) A.lampe_unterdruecken_click();
   aktionen.setLampeAktiv(st.lampe.aktiv);
   // Schirm
-  if (typeof st.korrigiert === 'boolean' && st.korrigiert !== labor.korrigiert) aktionen.setKorrigiert(st.korrigiert);
+  if (!labor.korrigiert) aktionen.setKorrigiert(true);   // immer die korrigierte Physik, auch bei alten Ständen mit Original-Physik
   aktionen.setAnzeigeTheo(st.schirm.theo); aktionen.setAuswertung(st.schirm.auswert);
   aktionen.setZoom(STAND_ZOOM.includes(st.schirm.zoom) ? st.schirm.zoom : 10000);
   aktionen.setAutoLoeschen(st.schirm.autoloeschen);
