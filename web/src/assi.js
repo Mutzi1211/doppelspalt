@@ -417,7 +417,30 @@ function erzeugeAssi(D, LG, ui) {
   A.start = () => {
     A.dialogeintrag_aktuell = { position: A.lehrgang_moeglich ? 1 : 0, entscheidung: false, last: null };
     if (A.lehrgang_moeglich) { A.dialogposition = 1; A.panel.sichtbar = true; A.dialog(); }
-    else { A.dialogposition = 0; LG.lehrgang[0](A); A.panel.sichtbar = false; ui.dialogFertig(false, false); ui.knoepfe(); }
+    else A.startFrei();
+  };
+  // Port: Start ohne Quantus (im Original kam der Lehrgang nur mit dem Aufrufparameter /l)
+  A.startFrei = () => {
+    A.generation++;
+    A.dialogeintrag_aktuell = { position: 0, entscheidung: false, last: null };
+    A.dialogposition = 0; LG.lehrgang[0](A); A.panel.sichtbar = false;
+    for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = X === 'Q';
+    ui.dialogFertig(false, false); ui.knoepfe();
+  };
+  /* ---------- Menü Lehrgang: aktivieren / pausieren (nicht im Original) ---------- */
+  A.pause = null;
+  A.quantusDa = () => A.panel.sichtbar && A.panel.breite >= 550;
+  A.lehrgangPausieren = () => {
+    const p = A.dialogposition;
+    // gemerkt wird der Dialogeintrag (wie beim Zurück-Pfeil), damit beim Fortsetzen dieselbe Station erneut abläuft
+    A.pause = p > 0 && p % 1000 !== 999 && A.dialogeintrag_aktuell && A.dialogeintrag_aktuell.position > 0 ? A.dialogeintrag_aktuell : null;
+    A.startFrei();
+  };
+  A.lehrgangAktivieren = () => {
+    const p = A.pause; A.pause = null;
+    if (p) { A.dialogeintrag_aktuell = p; A.dialogposition = p.position; A.ja_nein = p.entscheidung; }
+    else { A.dialogposition = 1; A.dialogeintrag_aktuell = { position: 1, entscheidung: false, last: null }; }
+    A.dialog();
   };
 
   // Andocken an den Kern

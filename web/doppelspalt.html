@@ -4302,7 +4302,30 @@ function erzeugeAssi(D, LG, ui) {
   A.start = () => {
     A.dialogeintrag_aktuell = { position: A.lehrgang_moeglich ? 1 : 0, entscheidung: false, last: null };
     if (A.lehrgang_moeglich) { A.dialogposition = 1; A.panel.sichtbar = true; A.dialog(); }
-    else { A.dialogposition = 0; LG.lehrgang[0](A); A.panel.sichtbar = false; ui.dialogFertig(false, false); ui.knoepfe(); }
+    else A.startFrei();
+  };
+  // Port: Start ohne Quantus (im Original kam der Lehrgang nur mit dem Aufrufparameter /l)
+  A.startFrei = () => {
+    A.generation++;
+    A.dialogeintrag_aktuell = { position: 0, entscheidung: false, last: null };
+    A.dialogposition = 0; LG.lehrgang[0](A); A.panel.sichtbar = false;
+    for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = X === 'Q';
+    ui.dialogFertig(false, false); ui.knoepfe();
+  };
+  /* ---------- Menü Lehrgang: aktivieren / pausieren (nicht im Original) ---------- */
+  A.pause = null;
+  A.quantusDa = () => A.panel.sichtbar && A.panel.breite >= 550;
+  A.lehrgangPausieren = () => {
+    const p = A.dialogposition;
+    // gemerkt wird der Dialogeintrag (wie beim Zurück-Pfeil), damit beim Fortsetzen dieselbe Station erneut abläuft
+    A.pause = p > 0 && p % 1000 !== 999 && A.dialogeintrag_aktuell && A.dialogeintrag_aktuell.position > 0 ? A.dialogeintrag_aktuell : null;
+    A.startFrei();
+  };
+  A.lehrgangAktivieren = () => {
+    const p = A.pause; A.pause = null;
+    if (p) { A.dialogeintrag_aktuell = p; A.dialogposition = p.position; A.ja_nein = p.entscheidung; }
+    else { A.dialogposition = 1; A.dialogeintrag_aktuell = { position: 1, entscheidung: false, last: null }; }
+    A.dialog();
   };
 
   // Andocken an den Kern
@@ -4605,7 +4628,8 @@ const NEU = {
     n_ueberspringen: 'Überspringen', n_abbrechen: 'Abbrechen', n_slot: 'Speicherplatz', n_leer: '(leer)', n_laden: 'Laden', n_speichernHier: 'Hier speichern',
     n_keinSpeicher: 'Der Browser erlaubt hier keinen Speicher – Speichern und Laden sind nicht möglich.', n_gespeichert: 'gespeichert',
     n_herunterladen: 'Als Datei herunterladen', n_dateiOeffnen: 'Datei öffnen …', n_dateiFehler: 'Diese Datei enthält keinen gespeicherten Doppelspalt-Stand.',
-    n_lehrgangNurDe: 'Den Lehrgang mit Quantus gibt es nur auf Deutsch.' },
+    n_lehrgangNurDe: 'Den Lehrgang mit Quantus gibt es nur auf Deutsch.',
+    n_aktivieren: 'Lehrgang aktivieren', n_pausieren: 'Lehrgang pausieren' },
   English: { n_lehrgang: 'Course', n_frei: 'Free experimenting', n_steuerung: 'Controls', n_einstellungen: 'Settings',
     n_sprache: 'Language', n_name: 'Name', n_fein: 'Fine settings (d3_nach_d2)', n_tiefe: 'd0 (depth)', n_abst: 'd (zoom)',
     n_ueberspringen: 'Skip', n_abbrechen: 'Cancel', n_slot: 'Slot', n_leer: '(empty)', n_laden: 'Load', n_speichernHier: 'Save here',
@@ -4959,13 +4983,13 @@ function menueBauen() {
       menueKnopf(STR.m_speichern, dateiSpeichern), menueKnopf(STR.m_speichernUnter, () => dateiDialog('speichern')));
   });
   if (A.lehrgang_moeglich) neu(STR.n_lehrgang, (l) => {
+    l.appendChild(menueKnopf(A.quantusDa() ? STR.n_pausieren : STR.n_aktivieren, () => lehrgangUmschalten()));
+    l.appendChild(document.createElement('hr'));
     for (const g of A.LEKTIONEN) {
       if (g.items.length === 1) { l.appendChild(menueKnopf(g.items[0].titel, () => A.lektionStarten(g.items[0].pos), { check: () => !A.lektion_offen(g.items[0].id) })); continue; }
       gruppe(l, g.titel, A.lektionen[g.liste].size === 0);
       for (const it of g.items) l.appendChild(menueKnopf(it.titel, () => A.lektionStarten(it.pos), { check: () => !A.lektion_offen(it.id), cls: 'ein1' }));
     }
-    l.appendChild(document.createElement('hr'));
-    l.appendChild(menueKnopf(STR.n_frei, () => A.freiesExperimentieren()));
   });
   neu(STR.m_optionen, (l) => {
     l.append(menueKnopf(STR.m_vollbild, () => vollbild(true), { check: () => !!document.fullscreenElement, enabled: () => !!document.documentElement.requestFullscreen }),
@@ -5142,14 +5166,30 @@ const A = erzeugeAssi(Doppelspalt, LEHRGANG, ui);
 hooks.nachAktion = (code) => { A.nachAktion(code); sync(); renderNoetig = true; };
 window.Doppelspalt.assi = A;
 
+// Menü Lehrgang: aktivieren / pausieren. Beim ersten Aktivieren fragt Quantus nach dem Namen (U_Intro), überspringbar.
+function lehrgangUmschalten() {
+  sprechSofort();
+  if (A.quantusDa()) { A.lehrgangPausieren(); sprechSofort(); panelZeigen(A.panel); sync(); return; }
+  if (typeof speicher.lies('name') === 'string') { A.lehrgangAktivieren(); sync(); return; }
+  $('namensfeld').hidden = false; $('sprech').hidden = true;
+  A.panel.sichtbar = true; A.panel.breite = 550; A.panel.blase = true; panelZeigen(A.panel);
+  A.btn = { weiter: false, back: false, ja: false, nein: false }; knoepfeZeigen();
+  const fertig = (n) => {
+    A.anwender = n; speicher.schreib('name', n); $('einstName').value = n;
+    $('namensfeld').hidden = true; $('sprech').hidden = false; A.lehrgangAktivieren(); texteSetzen(); sync();
+  };
+  $('nameOk').onclick = () => fertig($('nameEingabe').value.trim());
+  $('nameSkip').onclick = () => fertig('');
+  $('nameEingabe').onkeydown = (e) => { if (e.key === 'Enter') { e.preventDefault(); fertig($('nameEingabe').value.trim()); } };
+  setTimeout(() => $('nameEingabe').focus(), 0);
+}
+
 function spracheWechseln(s) {
   spracheSetzen(s); speicher.schreib('sprache', s);
   const de = s === 'Deutsch';
   if (de !== A.lehrgang_moeglich) {
     A.lehrgang_moeglich = de;
-    if (de) { A.dialogeintrag_aktuell = { position: 1, entscheidung: false, last: null }; A.dialogposition = 1; A.dialog(); }
-    else { sprechSofort(); A.dialogposition = 0; A.dialogeintrag_aktuell = { position: 0, entscheidung: false, last: null };
-           LEHRGANG.lehrgang[0](A); for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = X === 'Q'; sprechSofort(); panelZeigen(A.panel); }
+    sprechSofort(); A.pause = null; A.startFrei(); sprechSofort(); panelZeigen(A.panel);
   }
   texteSetzen(); sync(); renderNoetig = true;
 }
@@ -5296,16 +5336,8 @@ Doppelspalt.initLabor();
   A.lehrgang_moeglich = sprache === 'Deutsch';
   $('slSprache').value = sprache; $('einstName').value = A.anwender;
   initUI(); texteSetzen(); groesse(); sync();
-  const starten = () => { $('namensfeld').hidden = true; $('sprech').hidden = false; A.start(); texteSetzen(); sync(); };
-  if (A.lehrgang_moeglich && typeof name !== 'string') {
-    // Erster Start: Namensfrage (U_Intro "Bitte geben Sie Ihren Namen ein:"), überspringbar
-    $('namensfeld').hidden = false; $('sprech').hidden = true;
-    A.btn = { weiter: false, back: false, ja: false, nein: false }; knoepfeZeigen();
-    const fertig = (n) => { A.anwender = n; speicher.schreib('name', n); $('einstName').value = n; starten(); };
-    $('nameOk').onclick = () => fertig($('nameEingabe').value.trim());
-    $('nameSkip').onclick = () => fertig('');
-    $('nameEingabe').addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); fertig($('nameEingabe').value.trim()); } });
-  } else starten();
+  // Start ohne Quantus; der Lehrgang wird über das Menü Lehrgang aktiviert
+  A.startFrei(); sprechSofort(); panelZeigen(A.panel); texteSetzen(); sync();
 }
 requestAnimationFrame(frame);
 
