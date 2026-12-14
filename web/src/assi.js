@@ -244,11 +244,12 @@ function erzeugeAssi(D, LG, ui) {
   /* ---------- Einstellfenster Q/B/L/S (FormActivate/FormClose, MyButton_*Click, Image1Click) ---------- */
   const SICHTBAR = { Q: 'quelle_sichtbar', B: 'blende_sichtbar', L: 'lampe_sichtbar', S: 'schirm_sichtbar' };
   for (const X of ['Q', 'B', 'L', 'S']) {
-    const F = A.Form[X] = { visible: true };          // freier Modus: alle Bereiche offen
+    const F = A.Form[X] = { visible: X === 'Q' };     // freier Modus: nur die Quelle offen
     F.show = () => {                                // FormActivate
       if (F.visible) return;
       if (X === 'L' && !lampe.sichtbar) return;     // MyButton_lampe.enabled=false
-      if (A.lehrgang) for (const Y of ['Q', 'B', 'L', 'S']) if (Y !== X && A.Form[Y].visible) A.Form[Y].close();
+      // immer nur ein Bereich offen (im Original nur im Lehrgang, im Port auch im freien Modus)
+      for (const Y of ['Q', 'B', 'L', 'S']) if (Y !== X && A.Form[Y].visible) A.Form[Y].close();
       F.visible = true;
       if (A.lehrgang) {
         if (A.look_aktionen.has(X)) {
@@ -357,8 +358,8 @@ function erzeugeAssi(D, LG, ui) {
       if (f) { f(A); gefunden = true; } else { A.dialogposition++; gefunden = false; }
     } while (!gefunden);
     if (A.dialogposition % 1000 !== 999) A.positionAnzeige = A.dialogposition;
-    // Port: im freien Modus sind alle Einstellbereiche offen
-    if (!A.lehrgang) for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = true;
+    // Port: im freien Modus ist zu Beginn nur die Quelle offen; ein weiterer Bereich klappt die anderen zu
+    if (!A.lehrgang) for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = X === 'Q';
     A._zoom = schirm.zoomfaktor;
     A.aktion_in_soll();
     A.knoepfe_aktivieren();

@@ -608,7 +608,8 @@ let mundPhase = 0;
 function mundSetzen(n) { const m = $('mund'); const s = bild('mund' + n); if (m.getAttribute('src') !== s) m.src = s; m.dataset.n = n; }
 function mundTakt() { mundPhase = (mundPhase + 1) % 12; mundSetzen([1, 2, 3, 4, 4, 3, 2, 1, 2, 3, 2, 1][mundPhase]); }
 function panelZeigen(p) {
-  $('assi').hidden = !p.sichtbar;
+  // Port: "dünn gemacht" (Original: schmale Leiste, breite 107) blendet Quantus ganz aus; über das Lehrgang-Menü kommt er zurück
+  $('assi').hidden = !p.sichtbar || p.breite < 550;
   $('assi').classList.toggle('schmal', p.breite < 550);
   $('blase').hidden = !p.blase || p.breite < 550;
   groesse();
@@ -1017,7 +1018,7 @@ function spracheWechseln(s) {
     A.lehrgang_moeglich = de;
     if (de) { A.dialogeintrag_aktuell = { position: 1, entscheidung: false, last: null }; A.dialogposition = 1; A.dialog(); }
     else { sprechSofort(); A.dialogposition = 0; A.dialogeintrag_aktuell = { position: 0, entscheidung: false, last: null };
-           LEHRGANG.lehrgang[0](A); for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = true; sprechSofort(); panelZeigen(A.panel); }
+           LEHRGANG.lehrgang[0](A); for (const X of ['Q', 'B', 'L', 'S']) A.Form[X].visible = X === 'Q'; sprechSofort(); panelZeigen(A.panel); }
   }
   texteSetzen(); sync(); renderNoetig = true;
 }
